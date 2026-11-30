@@ -27,7 +27,7 @@ A single Tor-anonymized session taken from detection to verdict: timeline, indic
 
 A Microsoft Sentinel Workbook built on the honeypot data: a global attack-origin map, headline stats (events, unique attackers, breaches), attack volume over time, top credential pairs, top passwords/usernames, and post-breach commands.
 
-![Honeypot Threat Dashboard](screenshots/dashboard.png)
+![Honeypot Threat Dashboard](screenshots/workbook_1.png)
 
 ---
 
