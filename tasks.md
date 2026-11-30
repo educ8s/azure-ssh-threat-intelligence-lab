@@ -126,7 +126,7 @@
 - [x] Set log retention to match your budget.
 - [x] Install AMA on the VM.
 - [x] Configure a DCR.
-- [ ] Collect Linux system logs. *(syslog source — optional next; captures real SSH attempts on admin port 2222)*
+- [x] Collect Linux system logs. *(Syslog via AMA, dcr-syslog-auth → Syslog table; monitors the real admin SSH on port 2222)*
 - [x] Configure Cowrie log ingestion.
 - [x] Verify that logs arrive in Log Analytics. *(confirmed 24 Nov — `Cowrie_CL` returning events end-to-end)*
 
@@ -153,8 +153,8 @@
 - [ ] Send Canarytokens alerts to your email (optionally into Sentinel).
 - [x] Configure incident generation.
 - [x] Investigate generated incidents. *(Case 20 triaged to closure — True Positive, 4 IPs correlated across AS47890/AS13489/AS48090 + the 109.160.32.0/24 campaign)*
-- [ ] Create a Sentinel workbook.
-- [ ] Visualize attacker IPs and activity.
+- [x] Create a Sentinel workbook. *(Honeypot Threat Dashboard — stat tiles, attack map, time series, credentials, commands)*
+- [x] Visualize attacker IPs and activity. *(global attack-origin map via geo_info_from_ip_address)*
 
 **Completion criteria:** Detect suspicious honeypot activity and generate incidents in Microsoft Sentinel.
 
