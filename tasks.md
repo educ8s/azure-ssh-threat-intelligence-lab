@@ -194,9 +194,25 @@
 
 ---
 
-# Phase 5 — Portfolio Project
+# Phase 5 — Automation and Response (SOAR)
 
-## Milestone 12: Complete the GitHub Portfolio
+## Milestone 12: Security Orchestration, Automation and Response
+
+- [ ] Create an automation rule to auto-triage incidents (tag by detection, set owner/severity).
+- [ ] Build an enrichment playbook (Logic App): on incident creation, look up the attacker IP reputation (AbuseIPDB/VirusTotal) and post it as an incident comment.
+- [ ] Build a notification playbook: send an email/Teams alert on High/Critical incidents.
+- [ ] (Advanced) Build a response playbook: add the attacker IP to an NSG deny rule for containment.
+- [ ] Attach playbooks to analytics or automation rules so they run automatically.
+- [ ] Test the end-to-end SOAR flow with a controlled event.
+- [ ] Document the automation: triggers, actions, and the safety trade-offs of auto-response.
+
+**Completion criteria:** Incidents are automatically enriched, notified, and (optionally) contained — demonstrating the full detect → investigate → respond loop.
+
+---
+
+# Phase 6 — Portfolio Project
+
+## Milestone 13: Complete the GitHub Portfolio
 
 - [ ] Organize the GitHub repository (`terraform/`, `docker/`, `cowrie/`, `kql/`, `sentinel/`, `docs/`).
 - [ ] Keep milestone notes in `docs/`.

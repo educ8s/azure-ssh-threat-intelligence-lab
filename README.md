@@ -43,7 +43,7 @@ Seven custom Microsoft Sentinel analytics rules, all live, mapped across six ATT
 
 ## Progress
 
-**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░` **85%** (102 of 120 tasks) · last updated 1 Dec 2026
+**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░` **80%** (102 of 127 tasks) · last updated 1 Dec 2026
 
 | Phase | Milestone | Progress | Status |
 |---|---|---|---|
@@ -60,7 +60,8 @@ Seven custom Microsoft Sentinel analytics rules, all live, mapped across six ATT
 | | M9 Microsoft Sentinel | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | 4. SOC skills | M10 Threat detection & MITRE ATT&CK | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | | M11 SOC investigation report | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
-| 5. Portfolio | M12 Final documentation | `░░░░░░░░░░` 0% | ⬜ |
+| 5. Automation & Response | M12 SOAR (playbooks & automation) | `░░░░░░░░░░` 0% | ⬜ |
+| 6. Portfolio | M13 Final documentation | `░░░░░░░░░░` 0% | ⬜ |
 
 Full checklist: [`tasks.md`](tasks.md)
 
