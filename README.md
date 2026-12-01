@@ -41,9 +41,19 @@ Seven custom Microsoft Sentinel analytics rules, all live, mapped across six ATT
 
 ---
 
+## Automation & Response (SOAR)
+
+A **Logic App playbook** (`Enrich-Incident-AbuseIPDB`) that turns a raw incident into an investigated one with no analyst action. On incident creation it reads every IP entity, queries the **AbuseIPDB** reputation API, and posts a structured comment per IP straight onto the incident: abuse confidence score, country, ISP, usage type, total reports and Tor-exit status. Wired to an automation rule so it runs automatically on every new honeypot incident.
+
+![AbuseIPDB enrichment comments on an incident](screenshots/soar_enrichment.png)
+
+This is the detect → **investigate** loop automated: the first lookup a SOC analyst would do by hand on each attacker IP now happens in under a second, before anyone opens the case.
+
+---
+
 ## Progress
 
-**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░` **79%** (102 of 129 tasks) · last updated 1 Dec 2026
+**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░` **81%** (104 of 129 tasks) · last updated 1 Dec 2026
 
 | Phase | Milestone | Progress | Status |
 |---|---|---|---|
@@ -60,7 +70,7 @@ Seven custom Microsoft Sentinel analytics rules, all live, mapped across six ATT
 | | M9 Microsoft Sentinel | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | 4. SOC skills | M10 Threat detection & MITRE ATT&CK | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | | M11 SOC investigation report | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
-| 5. Automation & Response | M12 SOAR (playbooks & automation) | `░░░░░░░░░░` 0% | ⬜ |
+| 5. Automation & Response | M12 SOAR (playbooks & automation) | `▓▓░░░░░░░░` 22% | 🔄 In progress |
 | 6. Portfolio | M13 Final documentation | `░░░░░░░░░░` 0% | ⬜ |
 
 Full checklist: [`tasks.md`](tasks.md)

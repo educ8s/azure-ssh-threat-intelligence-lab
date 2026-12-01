@@ -198,12 +198,15 @@
 
 ## Milestone 12: Security Orchestration, Automation and Response
 
-- [ ] Create an automation rule to auto-triage incidents (tag by detection, set owner/severity).
-- [ ] Build an enrichment playbook (Logic App): on incident creation, look up the attacker IP reputation (AbuseIPDB/VirusTotal) and post it as an incident comment.
+- [x] Create an automation rule to auto-triage incidents (tag by detection, set owner/severity).
+- [x] Build an enrichment playbook (Logic App): on incident creation, look up the attacker IP reputation (AbuseIPDB/VirusTotal) and post it as an incident comment.
+      - `Enrich-Incident-AbuseIPDB`: trigger on incident → Entities-Get IPs → For each IP → HTTP GET AbuseIPDB → Add comment (V3).
+      - One structured comment per IP: abuse score, country, ISP, usage type, total reports, Tor status.
+      - Troubleshooting that made it work: single `For each` (HTTP + Add comment in the same loop, not two loops); correct entity casing (`address`, handled with `coalesce`); `Microsoft Sentinel Responder` role on the playbook's managed identity (fixed 403 write-back); loop `concurrency = 1` (fixed 409 conflict on parallel comment writes).
 - [ ] Build a notification playbook: send an email/Teams alert on High/Critical incidents.
 - [ ] (Optional, human-approved) Response playbook: add the attacker IP to an NSG deny rule — run on analyst approval, NOT automatically. Documented as a design decision: auto-blocking a honeypot reduces captured intelligence and attackers simply rotate IPs (the ~1287-attempts-per-IP campaign).
 - [ ] Safeguard: the response playbook must never block the admin `/32`, to avoid self-lockout from port 2222.
-- [ ] Attach playbooks to analytics or automation rules so they run automatically.
+- [~] Attach playbooks to analytics or automation rules so they run automatically (enrichment playbook being wired to a "when incident is created" automation rule).
 - [ ] Test the end-to-end SOAR flow with a controlled event.
 - [ ] Measure impact: count incidents auto-enriched and estimate analyst time saved per incident.
 - [ ] Document the automation: triggers, actions, the human-approval design decision, and the admin-IP safeguard.
