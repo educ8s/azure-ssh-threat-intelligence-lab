@@ -43,7 +43,7 @@ Seven custom Microsoft Sentinel analytics rules, all live, mapped across six ATT
 
 ## Progress
 
-**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░` **80%** (102 of 127 tasks) · last updated 1 Dec 2026
+**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░` **79%** (102 of 129 tasks) · last updated 1 Dec 2026
 
 | Phase | Milestone | Progress | Status |
 |---|---|---|---|

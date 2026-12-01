@@ -201,12 +201,14 @@
 - [ ] Create an automation rule to auto-triage incidents (tag by detection, set owner/severity).
 - [ ] Build an enrichment playbook (Logic App): on incident creation, look up the attacker IP reputation (AbuseIPDB/VirusTotal) and post it as an incident comment.
 - [ ] Build a notification playbook: send an email/Teams alert on High/Critical incidents.
-- [ ] (Advanced) Build a response playbook: add the attacker IP to an NSG deny rule for containment.
+- [ ] (Optional, human-approved) Response playbook: add the attacker IP to an NSG deny rule — run on analyst approval, NOT automatically. Documented as a design decision: auto-blocking a honeypot reduces captured intelligence and attackers simply rotate IPs (the ~1287-attempts-per-IP campaign).
+- [ ] Safeguard: the response playbook must never block the admin `/32`, to avoid self-lockout from port 2222.
 - [ ] Attach playbooks to analytics or automation rules so they run automatically.
 - [ ] Test the end-to-end SOAR flow with a controlled event.
-- [ ] Document the automation: triggers, actions, and the safety trade-offs of auto-response.
+- [ ] Measure impact: count incidents auto-enriched and estimate analyst time saved per incident.
+- [ ] Document the automation: triggers, actions, the human-approval design decision, and the admin-IP safeguard.
 
-**Completion criteria:** Incidents are automatically enriched, notified, and (optionally) contained — demonstrating the full detect → investigate → respond loop.
+**Completion criteria:** Incidents are automatically enriched and notified; response actions exist but are gated behind human approval and protected against self-lockout — demonstrating the full detect → investigate → respond loop with sound operational judgment.
 
 ---
 
