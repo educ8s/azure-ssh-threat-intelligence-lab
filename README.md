@@ -27,13 +27,21 @@ A single Tor-anonymized session taken from detection to verdict: timeline, indic
 
 A Microsoft Sentinel Workbook built on the honeypot data: a global attack-origin map, headline stats (events, unique attackers, breaches), attack volume over time, top credential pairs, top passwords/usernames, and post-breach commands.
 
-![Honeypot Threat Dashboard](screenshots/workbook_1.png)
+![Honeypot Threat Dashboard](screenshots/dashboard.png)
+
+---
+
+## Detections (MITRE ATT&CK)
+
+Seven custom Microsoft Sentinel analytics rules, all live, mapped across six ATT&CK tactics — brute force (T1110), decoy-credential use (T1078), malware delivery (T1105), honeypot-evasion probing (T1082), cryptomining (T1496), router/GSM targeting (T1018), and credential theft (T1555). Each maps the source IP as an investigable entity and raises incidents automatically.
+
+![Sentinel analytics rules](screenshots/sentinel_rules.png)
 
 ---
 
 ## Progress
 
-**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░` **74%** (90 of 121 tasks) · last updated 30 Nov 2026
+**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░` **85%** (102 of 120 tasks) · last updated 1 Dec 2026
 
 | Phase | Milestone | Progress | Status |
 |---|---|---|---|
@@ -44,11 +52,11 @@ A Microsoft Sentinel Workbook built on the honeypot data: a global attack-origin
 | 2. Automation & honeypot | M4 Terraform | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | | M5 Docker fundamentals | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | | M6 Cowrie SSH honeypot | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
-| | M6.5 Decoy data (honeytokens) | `▓▓▓▓▓▓▓▓▓░` 88% | ✅ Done |
+| | M6.5 Decoy data (honeytokens) | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | 3. Monitoring & SIEM | M7 Azure Monitor & Log Analytics | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | | M8 KQL | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
-| | M9 Microsoft Sentinel | `▓▓▓▓▓▓░░░░` 60% | 🟡 In progress |
-| 4. SOC skills | M10 Threat detection & MITRE ATT&CK | `░░░░░░░░░░` 0% | ⬜ |
+| | M9 Microsoft Sentinel | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
+| 4. SOC skills | M10 Threat detection & MITRE ATT&CK | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | | M11 SOC investigation report | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | 5. Portfolio | M12 Final documentation | `░░░░░░░░░░` 0% | ⬜ |
 

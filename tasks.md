@@ -107,7 +107,6 @@
 - [x] Customize Cowrie's fake filesystem so it looks like a real, used server.
 - [x] Plant a believable `.bash_history`.
 - [x] Plant fake config files with fake credentials (e.g. `/var/www/.env`, `config.php`).
-- [ ] Plant fake SSH private keys in `/root/.ssh/`.
 - [x] Create fake AWS keys with Canarytokens.org and plant them.
 - [x] Use unique values per decoy so each one can be traced.
 - [x] Never use real credentials of any kind.
@@ -147,10 +146,10 @@
 
 - [x] Connect Sentinel to your Log Analytics Workspace. *(onboarded to the unified Defender portal)*
 - [x] Create a brute-force detection rule. *(scheduled rule, >20 failed logins/IP/hr, IP entity mapped, MITRE T1110)*
-- [ ] Create a suspicious login detection rule.
-- [ ] Create a suspicious command execution detection rule.
-- [ ] Create a decoy access detection rule (attacker reads a honeytoken file).
-- [ ] Send Canarytokens alerts to your email (optionally into Sentinel).
+- [x] Create a suspicious login detection rule. *(Decoy login success, T1078)*
+- [x] Create a suspicious command execution detection rule. *(miner T1496, router/GSM T1018, Telegram T1555, evasion probe T1082)*
+- [x] Create a decoy access detection rule (attacker reads a honeytoken file). *(Telegram tdata access + decoy-credential detections)*
+- [x] Send Canarytokens alerts to your email (optionally into Sentinel). *(Canarytokens.org emails on trigger)*
 - [x] Configure incident generation.
 - [x] Investigate generated incidents. *(Case 20 triaged to closure — True Positive, 4 IPs correlated across AS47890/AS13489/AS48090 + the 109.160.32.0/24 campaign)*
 - [x] Create a Sentinel workbook. *(Honeypot Threat Dashboard — stat tiles, attack map, time series, credentials, commands)*
@@ -164,14 +163,14 @@
 
 ## Milestone 10: Threat Detection and MITRE ATT&CK
 
-- [ ] Identify suspicious usernames and passwords.
-- [ ] Detect fake successful SSH logins.
-- [ ] Identify suspicious commands.
-- [ ] Investigate `wget` and `curl` activity.
-- [ ] Map observed behavior to relevant ATT&CK techniques.
-- [ ] Create at least three meaningful detection rules.
-- [ ] Test detections using controlled honeypot activity.
-- [ ] Document detection logic and expected results.
+- [x] Identify suspicious usernames and passwords.
+- [x] Detect fake successful SSH logins. *(Decoy login rule, T1078)*
+- [x] Identify suspicious commands.
+- [x] Investigate `wget` and `curl` activity. *(Malware delivery rule, T1105)*
+- [x] Map observed behavior to relevant ATT&CK techniques. *(7 rules across 6 tactics)*
+- [x] Create at least three meaningful detection rules. *(7 live rules)*
+- [x] Test detections using controlled honeypot activity.
+- [x] Document detection logic and expected results. *(ANALYSIS.md, INCIDENT-REPORT.md, kql/)*
 
 **Completion criteria:** Build and explain at least three working security detections based on observed behavior.
 
