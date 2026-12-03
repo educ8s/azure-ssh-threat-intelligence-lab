@@ -206,7 +206,9 @@
 - [ ] Build a notification playbook: send an email/Teams alert on High/Critical incidents.
 - [ ] (Optional, human-approved) Response playbook: add the attacker IP to an NSG deny rule — run on analyst approval, NOT automatically. Documented as a design decision: auto-blocking a honeypot reduces captured intelligence and attackers simply rotate IPs (the ~1287-attempts-per-IP campaign).
 - [ ] Safeguard: the response playbook must never block the admin `/32`, to avoid self-lockout from port 2222.
-- [~] Attach playbooks to analytics or automation rules so they run automatically (enrichment playbook being wired to a "when incident is created" automation rule).
+- [x] Attach playbooks to analytics or automation rules so they run automatically.
+      - Automation rule `Enrich-Incident-AbuseIPDB` (trigger: when incident is created) runs the enrichment playbook on every new incident, no analyst action.
+      - Graceful degradation: incidents with no IP entity run clean (Entities-Get IPs returns empty -> For each runs 0 times -> success, no comment, no failed runs).
 - [ ] Test the end-to-end SOAR flow with a controlled event.
 - [ ] Measure impact: count incidents auto-enriched and estimate analyst time saved per incident.
 - [ ] Document the automation: triggers, actions, the human-approval design decision, and the admin-IP safeguard.
