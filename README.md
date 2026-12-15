@@ -45,6 +45,8 @@ Seven custom Microsoft Sentinel analytics rules, all live, mapped across six ATT
 
 A **Logic App playbook** (`Enrich-Incident-AbuseIPDB`) that turns a raw incident into an investigated one with no analyst action. On incident creation it reads every IP entity, queries the **AbuseIPDB** reputation API, and posts a structured comment per IP straight onto the incident: abuse confidence score, country, ISP, usage type, total reports and Tor-exit status. An **automation rule** (trigger: when incident is created) runs it automatically on every new incident. Incidents with no IP entity are skipped silently, with no error and no failed runs.
 
+A second playbook (`Notify-HighSeverity-Incident`) emails the analyst the moment a High or Critical incident opens, with the severity, title and a link straight to the case. A severity-conditioned automation rule keeps the noise down: Low and Medium incidents never trigger a notification.
+
 ![AbuseIPDB enrichment comments on an incident](screenshots/soar_enrichment.png)
 
 This is the detect → **investigate** loop automated: the first lookup a SOC analyst would do by hand on each attacker IP now happens in under a second, before anyone opens the case.
@@ -53,7 +55,7 @@ This is the detect → **investigate** loop automated: the first lookup a SOC an
 
 ## Progress
 
-**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░` **81%** (105 of 129 tasks) · last updated 3 Dec 2026
+**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░` **82%** (106 of 129 tasks) · last updated 15 Dec 2026
 
 | Phase | Milestone | Progress | Status |
 |---|---|---|---|
@@ -70,7 +72,7 @@ This is the detect → **investigate** loop automated: the first lookup a SOC an
 | | M9 Microsoft Sentinel | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | 4. SOC skills | M10 Threat detection & MITRE ATT&CK | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | | M11 SOC investigation report | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
-| 5. Automation & Response | M12 SOAR (playbooks & automation) | `▓▓▓░░░░░░░` 33% | 🔄 In progress |
+| 5. Automation & Response | M12 SOAR (playbooks & automation) | `▓▓▓▓░░░░░░` 44% | 🔄 In progress |
 | 6. Portfolio | M13 Final documentation | `░░░░░░░░░░` 0% | ⬜ |
 
 Full checklist: [`tasks.md`](tasks.md)

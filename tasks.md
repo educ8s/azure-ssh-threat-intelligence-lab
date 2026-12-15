@@ -203,7 +203,9 @@
       - `Enrich-Incident-AbuseIPDB`: trigger on incident → Entities-Get IPs → For each IP → HTTP GET AbuseIPDB → Add comment (V3).
       - One structured comment per IP: abuse score, country, ISP, usage type, total reports, Tor status.
       - Troubleshooting that made it work: single `For each` (HTTP + Add comment in the same loop, not two loops); correct entity casing (`address`, handled with `coalesce`); `Microsoft Sentinel Responder` role on the playbook's managed identity (fixed 403 write-back); loop `concurrency = 1` (fixed 409 conflict on parallel comment writes).
-- [ ] Build a notification playbook: send an email/Teams alert on High/Critical incidents.
+- [x] Build a notification playbook: send an email/Teams alert on High/Critical incidents.
+      - `Notify-HighSeverity-Incident`: incident trigger -> Send an email (V2) via Outlook.com, subject/body built from dynamic fields (Severity, Incident Title, Description, Incident URL).
+      - Automation rule (Standard, condition Severity = High OR Critical) runs it automatically; Low/Medium stay quiet.
 - [ ] (Optional, human-approved) Response playbook: add the attacker IP to an NSG deny rule — run on analyst approval, NOT automatically. Documented as a design decision: auto-blocking a honeypot reduces captured intelligence and attackers simply rotate IPs (the ~1287-attempts-per-IP campaign).
 - [ ] Safeguard: the response playbook must never block the admin `/32`, to avoid self-lockout from port 2222.
 - [x] Attach playbooks to analytics or automation rules so they run automatically.
