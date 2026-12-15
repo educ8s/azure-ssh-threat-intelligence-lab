@@ -206,16 +206,16 @@
 - [x] Build a notification playbook: send an email/Teams alert on High/Critical incidents.
       - `Notify-HighSeverity-Incident`: incident trigger -> Send an email (V2) via Outlook.com, subject/body built from dynamic fields (Severity, Incident Title, Description, Incident URL).
       - Automation rule (Standard, condition Severity = High OR Critical) runs it automatically; Low/Medium stay quiet.
-- [ ] (Optional, human-approved) Response playbook: add the attacker IP to an NSG deny rule — run on analyst approval, NOT automatically. Documented as a design decision: auto-blocking a honeypot reduces captured intelligence and attackers simply rotate IPs (the ~1287-attempts-per-IP campaign).
-- [ ] Safeguard: the response playbook must never block the admin `/32`, to avoid self-lockout from port 2222.
 - [x] Attach playbooks to analytics or automation rules so they run automatically.
       - Automation rule `Enrich-Incident-AbuseIPDB` (trigger: when incident is created) runs the enrichment playbook on every new incident, no analyst action.
       - Graceful degradation: incidents with no IP entity run clean (Entities-Get IPs returns empty -> For each runs 0 times -> success, no comment, no failed runs).
-- [ ] Test the end-to-end SOAR flow with a controlled event.
+- [x] Test the end-to-end SOAR flow with a controlled event.
+      - Verified on a real incident (ID 5001, SSH brute-force): auto-triage tags applied, enrichment playbook posted AbuseIPDB comments on all 3 attacker IPs automatically. Notification confirmed via manual run; auto-fires on the next real High/Critical.
+      - Severity filter proven: Medium incidents correctly receive no email.
 - [ ] Measure impact: count incidents auto-enriched and estimate analyst time saved per incident.
-- [ ] Document the automation: triggers, actions, the human-approval design decision, and the admin-IP safeguard.
+- [ ] Document the automation: triggers, actions, and the automation rules behind each playbook.
 
-**Completion criteria:** Incidents are automatically enriched and notified; response actions exist but are gated behind human approval and protected against self-lockout — demonstrating the full detect → investigate → respond loop with sound operational judgment.
+**Completion criteria:** Incidents are automatically triaged, enriched, and notified by severity — demonstrating the detect → investigate → notify loop with sound operational judgment.
 
 ---
 

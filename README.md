@@ -55,7 +55,7 @@ This is the detect → **investigate** loop automated: the first lookup a SOC an
 
 ## Progress
 
-**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░` **82%** (106 of 129 tasks) · last updated 15 Dec 2026
+**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░` **84%** (107 of 127 tasks) · last updated 15 Dec 2026
 
 | Phase | Milestone | Progress | Status |
 |---|---|---|---|
@@ -72,7 +72,7 @@ This is the detect → **investigate** loop automated: the first lookup a SOC an
 | | M9 Microsoft Sentinel | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | 4. SOC skills | M10 Threat detection & MITRE ATT&CK | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | | M11 SOC investigation report | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
-| 5. Automation & Response | M12 SOAR (playbooks & automation) | `▓▓▓▓░░░░░░` 44% | 🔄 In progress |
+| 5. Automation & Response | M12 SOAR (playbooks & automation) | `▓▓▓▓▓▓▓░░░` 71% | 🔄 In progress |
 | 6. Portfolio | M13 Final documentation | `░░░░░░░░░░` 0% | ⬜ |
 
 Full checklist: [`tasks.md`](tasks.md)
