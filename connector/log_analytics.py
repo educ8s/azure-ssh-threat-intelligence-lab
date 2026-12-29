@@ -55,6 +55,53 @@ def top_attackers(days: int = 30, limit: int = 10) -> list[dict]:
     """)
 
 
+def overview(days: int = 7) -> dict:
+    """Headline totals, counted the same way as the Sentinel workbook."""
+    return run_query(f"""
+        Cowrie_CL
+        | where TimeGenerated > ago({int(days)}d)
+        | where src_ip !in ("172.18.0.1", "127.0.0.1")
+        | summarize total_events = count(),
+                    unique_attackers = dcount(src_ip),
+                    breaches = countif(eventid == "cowrie.login.success"),
+                    last_event = max(TimeGenerated)
+    """)[0]
+
+
+def top_countries(days: int = 7, limit: int = 10) -> list[dict]:
+    """Countries with the most connections, each placed at its busiest location."""
+    return run_query(f"""
+        Cowrie_CL
+        | where TimeGenerated > ago({int(days)}d)
+        | where src_ip !in ("172.18.0.1", "127.0.0.1")
+        | where eventid == "cowrie.session.connect"
+        | extend geo = geo_info_from_ip_address(src_ip)
+        | extend country = tostring(geo.country),
+                 latitude = toreal(geo.latitude),
+                 longitude = toreal(geo.longitude)
+        | extend country = iff(isempty(country), "Unknown", country)
+        | summarize hits = count() by country, latitude, longitude
+        | summarize connections = sum(hits),
+                    arg_max(hits, latitude, longitude)
+          by country
+        | top {int(limit)} by connections desc
+        | project country, connections, latitude, longitude
+    """)
+
+
+def top_passwords(days: int = 7, limit: int = 10) -> list[dict]:
+    """Passwords tried most often in failed logins."""
+    return run_query(f"""
+        Cowrie_CL
+        | where TimeGenerated > ago({int(days)}d)
+        | where src_ip !in ("172.18.0.1", "127.0.0.1")
+        | where eventid == "cowrie.login.failed"
+        | extend password = extract(@"/(.*)\\] failed", 1, message)
+        | summarize attempts = count() by password
+        | top {int(limit)} by attempts desc
+    """)
+
+
 if __name__ == "__main__":
     for row in top_attackers():
         print(row)

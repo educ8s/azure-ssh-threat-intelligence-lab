@@ -57,15 +57,23 @@ This is the detect → **investigate** loop automated: the first lookup a SOC an
 
 **→ [See the connector](connector/README.md)**
 
-A small **Python + FastAPI** service that makes the honeypot data available to other tools. It signs in to Azure with **OAuth 2.0 client credentials** (read-only roles on a single workspace), runs a KQL query against `Cowrie_CL`, and returns the top attackers as JSON. It's packaged as a **Docker** image that runs as a non-root user with no secrets inside. Kubernetes deployment is next.
+A small **Python + FastAPI** service that makes the honeypot data available to other tools. It signs in to Azure with **OAuth 2.0 client credentials** (read-only roles on a single workspace), runs a KQL query against `Cowrie_CL`, and returns the top attackers, countries, passwords and overall totals as JSON. It's packaged as a **Docker** image that runs as a non-root user with no secrets inside. Kubernetes deployment is next.
 
 ![Connector architecture: token from Entra ID, query to Log Analytics, JSON to the analyst](connector/architecture.jpg)
+
+### E-paper display (proof of concept)
+
+**→ [See the display project](https://github.com/educ8s/ESP32-E-Paper-Honeypot-Dashboard)**
+
+An **ESP32** asks the connector for new data every hour and draws it on a 13.3" color e-paper display, so I can check on the honeypot without logging in to Azure.
+
+![Honeypot dashboard on an e-paper display](screenshots/epaper_dashboard.jpg)
 
 ---
 
 ## Progress
 
-**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░` **81%** (113 of 140 tasks) · last updated 29 Dec 2026
+**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░` **81%** (114 of 141 tasks) · last updated 29 Dec 2026
 
 | Phase | Milestone | Progress | Status |
 |---|---|---|---|
@@ -84,7 +92,7 @@ A small **Python + FastAPI** service that makes the honeypot data available to o
 | | M11 SOC investigation report | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | 5. Automation & Response | M12 SOAR (playbooks & automation) | `▓▓▓▓▓▓▓░░░` 71% | 🔄 In progress |
 | 6. Portfolio | M13 Final documentation | `░░░░░░░░░░` 0% | ⬜ |
-| 7. Security connector | M14 Python connector (OAuth 2.0, Docker, Kubernetes) | `▓▓▓▓▓░░░░░` 46% | 🔄 In progress |
+| 7. Security connector | M14 Python connector (OAuth 2.0, Docker, Kubernetes) | `▓▓▓▓▓░░░░░` 50% | 🔄 In progress |
 
 Full checklist: [`tasks.md`](tasks.md)
 

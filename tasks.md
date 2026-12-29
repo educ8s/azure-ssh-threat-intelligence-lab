@@ -256,6 +256,7 @@
 - [x] Build a FastAPI service with `/health` and `/top-attackers`, including input validation.
 - [x] Package it as a Docker image that runs as non-root with no secrets inside.
 - [x] Write the connector README with an architecture diagram.
+- [x] Add `/overview`, `/top-countries`, `/top-passwords` and `/dashboard`, and show the data on an ESP32 e-paper display.
 - [ ] Deploy it to a local Kubernetes cluster (`kind`).
 - [ ] Turn the Kubernetes YAML into a Helm chart.
 - [ ] Add automated tests.

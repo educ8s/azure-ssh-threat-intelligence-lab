@@ -30,9 +30,13 @@ Steps 1 and 2 are the **OAuth 2.0 client credentials flow**. It's made for softw
 |---|---|
 | `GET /health` | Proof of life |
 | `GET /top-attackers` | The busiest attacker IPs, with connections, failed logins, successful decoy logins and when each was last seen |
+| `GET /overview` | Total events, unique attackers, breaches (successful decoy logins) and when the last event arrived |
+| `GET /top-countries` | Where the connections come from, with coordinates for a map |
+| `GET /top-passwords` | The passwords tried most often in failed logins |
+| `GET /dashboard` | The three above in one answer, made for an e-paper display |
 | `GET /docs` | A page where you can try it all in your browser |
 
-`/top-attackers` takes two optional settings: `days` (1 to 90, default 30) and `limit` (1 to 100, default 10).
+The endpoints that return data take `days` (1 to 90). It defaults to 30 for `/top-attackers` and 7 for the rest. The three `/top-...` endpoints also take `limit` (1 to 100, default 10).
 
 Here's the shape of an answer, with a made-up IP:
 
@@ -62,7 +66,7 @@ That doesn't look like a crowd. It looks like one tool wearing several hats. And
 
 Give the app these two roles, on that one workspace and nothing else:
 
-- **Log Analytics Reader**, which `/top-attackers` uses today.
+- **Log Analytics Reader**, which all the data endpoints use today.
 - **Microsoft Sentinel Reader**, for the incidents endpoint that's coming next. Skip it until then if you like.
 
 **1. Install it** (PowerShell, from this folder):
@@ -113,13 +117,29 @@ Open http://localhost:8000/docs. Same attackers, new packaging.
 
 The `127.0.0.1` part matters: it means only your own computer can reach the API.
 
+## Put it on an e-paper display
+
+I wanted to see this data without logging in to anything, so I gave it a screen. An ESP32 asks `/dashboard` for new numbers every hour and draws them on a 13.3" color e-paper display.
+
+![The honeypot dashboard on an e-paper display](../screenshots/epaper_dashboard.jpg)
+
+It's a proof of concept, and the code is here: [ESP32-E-Paper-Honeypot-Dashboard](https://github.com/educ8s/ESP32-E-Paper-Honeypot-Dashboard).
+
+The display is a separate device, so the connector has to listen on your network, not just on your own computer:
+
+```powershell
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+Then allow port 8000 through your firewall, for your local network only. Don't forward it on your router: the connector doesn't check who's calling.
+
 ## When it doesn't work
 
 | You see | Try this |
 |---|---|
 | `Missing required settings` | Something in `.env` is blank. The message tells you what. |
 | `AADSTS7000215` | You probably copied the Secret ID. You need the secret's Value. |
-| A `502` from `/top-attackers` | Look at the terminal. A `403` there usually means a missing role, and new roles can take a few minutes to start working. |
+| A `502` from a data endpoint | Look at the terminal. A `403` there usually means a missing role, and new roles can take a few minutes to start working. |
 | An empty list | No attacks in that window. Try a bigger `days` value. |
 
 ## How it stays safe
@@ -136,7 +156,7 @@ A security tool that leaks secrets is just irony with a README. So:
 
 It would be easy to leave this part out. But you'd find out anyway.
 
-- **It doesn't check who's calling.** Anyone who can reach the API can read the results, so keep it on your own machine for now.
+- **It doesn't check who's calling.** Anyone who can reach the API can read the results, so keep it on your own machine, or on a home network you trust.
 - **It still relies on a client secret.** In production on Azure, I'd use a managed or workload identity, so there's no secret to steal.
 - **It has no automated tests.** I've checked it by hand against real data.
 
