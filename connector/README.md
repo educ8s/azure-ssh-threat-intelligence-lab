@@ -52,6 +52,8 @@ Here's the shape of an answer, with a made-up IP:
 
 The first time I ran it, six of the top ten attackers came from the same small block of IP addresses. Several had *identical* numbers, right down to the last failed login.
 
+![Browser showing the JSON from /top-attackers, with six of the ten IPs starting 77.239.124](../screenshots/connector_top_attackers.png)
+
 That doesn't look like a crowd. It looks like one tool wearing several hats. And it means that blocking one IP at a time would be a slow way to lose.
 
 ## Run it yourself
