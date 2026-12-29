@@ -246,6 +246,28 @@
 
 ---
 
+# Phase 7 — Security Connector
+
+## Milestone 14: Python Connector (OAuth 2.0, Docker, Kubernetes)
+
+- [x] Register the connector in Entra ID with read-only roles on a single workspace.
+- [x] Sign in with OAuth 2.0 client credentials using MSAL for Python.
+- [x] Query `Cowrie_CL` through the Log Analytics API.
+- [x] Build a FastAPI service with `/health` and `/top-attackers`, including input validation.
+- [x] Package it as a Docker image that runs as non-root with no secrets inside.
+- [x] Write the connector README with an architecture diagram.
+- [ ] Deploy it to a local Kubernetes cluster (`kind`).
+- [ ] Turn the Kubernetes YAML into a Helm chart.
+- [ ] Add automated tests.
+- [ ] Add a GitHub Actions pipeline: test, build and scan the image.
+- [ ] Add `/incidents` (Microsoft Sentinel incidents).
+- [ ] Add `/sessions/{id}` (timeline of one Cowrie session).
+- [ ] Enrich attacker IPs with AbuseIPDB, with caching and retries.
+
+**Completion criteria:** The connector runs in Kubernetes from a Helm chart, is tested and scanned automatically, and I can explain every part of it.
+
+---
+
 # Recommended Daily Study Routine
 
 For approximately 90 minutes per day:

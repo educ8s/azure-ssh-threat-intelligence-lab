@@ -65,7 +65,7 @@ A small **Python + FastAPI** service that makes the honeypot data available to o
 
 ## Progress
 
-**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░` **84%** (107 of 127 tasks) · last updated 15 Dec 2026
+**Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░` **81%** (113 of 140 tasks) · last updated 29 Dec 2026
 
 | Phase | Milestone | Progress | Status |
 |---|---|---|---|
@@ -84,6 +84,7 @@ A small **Python + FastAPI** service that makes the honeypot data available to o
 | | M11 SOC investigation report | `▓▓▓▓▓▓▓▓▓▓` 100% | ✅ Done |
 | 5. Automation & Response | M12 SOAR (playbooks & automation) | `▓▓▓▓▓▓▓░░░` 71% | 🔄 In progress |
 | 6. Portfolio | M13 Final documentation | `░░░░░░░░░░` 0% | ⬜ |
+| 7. Security connector | M14 Python connector (OAuth 2.0, Docker, Kubernetes) | `▓▓▓▓▓░░░░░` 46% | 🔄 In progress |
 
 Full checklist: [`tasks.md`](tasks.md)
 
