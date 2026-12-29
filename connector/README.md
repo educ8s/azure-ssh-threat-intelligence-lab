@@ -100,6 +100,19 @@ uvicorn main:app --reload
 
 Now open http://localhost:8000/docs and go meet your attackers.
 
+## Or run it in Docker
+
+Same connector, but you don't have to install Python. Create the `.env` file from step 2 first, then run this from this folder:
+
+```powershell
+docker build -t honeypot-connector:0.1.0 .
+docker run --rm --env-file .env -p 127.0.0.1:8000:8000 honeypot-connector:0.1.0
+```
+
+Open http://localhost:8000/docs. Same attackers, new packaging.
+
+The `127.0.0.1` part matters: it means only your own computer can reach the API.
+
 ## When it doesn't work
 
 | You see | Try this |
@@ -114,7 +127,8 @@ Now open http://localhost:8000/docs and go meet your attackers.
 A security tool that leaks secrets is just irony with a README. So:
 
 - **It can look, but it can't touch.** Both roles are read-only and cover a single workspace.
-- **Secrets stay out of the code.** They come from environment variables.
+- **Secrets stay out of the code and the Docker image.** They arrive as environment variables when it starts.
+- **The container doesn't run as root.** If someone breaks in, they get less to play with.
 - **Callers can't write their own queries.** They choose two numbers, and both are checked before they go anywhere near KQL.
 - **Errors stay boring.** Callers get a generic message. The details go to the server's log.
 
@@ -126,6 +140,6 @@ It would be easy to leave this part out. But you'd find out anyway.
 - **It still relies on a client secret.** In production on Azure, I'd use a managed or workload identity, so there's no secret to steal.
 - **It has no automated tests.** I've checked it by hand against real data.
 
-**Coming next:** Docker, then Kubernetes. After that: Sentinel incidents, single-session timelines and IP reputation from AbuseIPDB.
+**Coming next:** Kubernetes. After that: Sentinel incidents, single-session timelines and IP reputation from AbuseIPDB.
 
 Meanwhile, somebody out there is trying `admin123`. Again.

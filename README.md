@@ -53,6 +53,16 @@ This is the detect → **investigate** loop automated: the first lookup a SOC an
 
 ---
 
+## Connector (Python API)
+
+**→ [See the connector](connector/README.md)**
+
+A small **Python + FastAPI** service that makes the honeypot data available to other tools. It signs in to Azure with **OAuth 2.0 client credentials** (read-only roles on a single workspace), runs a KQL query against `Cowrie_CL`, and returns the top attackers as JSON. It's packaged as a **Docker** image that runs as a non-root user with no secrets inside. Kubernetes deployment is next.
+
+![Connector architecture: token from Entra ID, query to Log Analytics, JSON to the analyst](connector/architecture.jpg)
+
+---
+
 ## Progress
 
 **Overall:** `▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░` **84%** (107 of 127 tasks) · last updated 15 Dec 2026
@@ -147,12 +157,13 @@ Details: [`docs/01-cost-estimate.md`](docs/01-cost-estimate.md)
 
 ## Tech stack
 
-Microsoft Azure · Terraform (azurerm) · Ubuntu 24.04 · Docker · Cowrie · Azure Monitor Agent · Data Collection Rules · Log Analytics · Microsoft Sentinel · KQL · Azure CLI
+Microsoft Azure · Terraform (azurerm) · Ubuntu 24.04 · Docker · Cowrie · Azure Monitor Agent · Data Collection Rules · Log Analytics · Microsoft Sentinel · KQL · Azure CLI · Python · FastAPI · OAuth 2.0 (MSAL)
 
 ## Documentation
 
 - [`project_description.md`](project_description.md): full design
 - [`tasks.md`](tasks.md): learning roadmap
+- [`connector/README.md`](connector/README.md): Python connector, setup and security choices
 - [`docs/00-account-setup.md`](docs/00-account-setup.md): Milestone 0 notes
 - [`docs/01-cost-estimate.md`](docs/01-cost-estimate.md): cost estimate
 - [`docs/02-networking.md`](docs/02-networking.md): Milestones 1–2, network, NSG rules, VM and firewall tests
